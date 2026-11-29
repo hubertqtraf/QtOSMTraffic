@@ -24,12 +24,15 @@
 
 #include <QHBoxLayout>
 #include <QImageReader>
+#include <QScrollBar>
 
 
 ImageViewer::ImageViewer(QWidget *parent, const QString &fname)
 	: QDialog(parent)
 	, m_imageLabel(new QLabel)
 	, m_scrollArea(new QScrollArea)
+	, zoomInAct(nullptr)
+	, zoomOutAct(nullptr)
 {
 	setWindowTitle("Show Image");
 
@@ -46,9 +49,15 @@ ImageViewer::ImageViewer(QWidget *parent, const QString &fname)
 
 	read(fname);
 
-	//createActions();
+	createActions();
 
 	//resize(QGuiApplication::primaryScreen()->availableSize() * 3 / 5);
+
+}
+
+void ImageViewer::createActions()
+{
+
 }
 
 void ImageViewer::read(const QString &fname)
@@ -63,6 +72,8 @@ void ImageViewer::read(const QString &fname)
 	m_imageLabel->setPixmap(QPixmap::fromImage(newImage));
 	resize(1024, 800);
 	m_imageLabel->resize(newImage.width(), newImage.height());
+
+	scaleImage(0.5);
 }
 
 void ImageViewer::setImage(const QImage &newImage)
@@ -81,4 +92,23 @@ void ImageViewer::setImage(const QImage &newImage)
 
 	if (!fitToWindowAct->isChecked())
 		imageLabel->adjustSize();*/
+}
+
+void ImageViewer::adjustScrollBar(QScrollBar *scrollBar, double factor)
+{
+	scrollBar->setValue(int(factor * scrollBar->value() + ((factor - 1) * scrollBar->pageStep()/2)));
+}
+
+void ImageViewer::scaleImage(double factor)
+{
+	m_scaleFactor *= factor;
+	m_imageLabel->resize(m_scaleFactor * m_imageLabel->pixmap(Qt::ReturnByValue).size());
+
+	adjustScrollBar(m_scrollArea->horizontalScrollBar(), factor);
+	adjustScrollBar(m_scrollArea->verticalScrollBar(), factor);
+
+	if((zoomInAct == nullptr) || (zoomOutAct == nullptr))
+		return;
+	zoomInAct->setEnabled(m_scaleFactor < 3.0);
+	zoomOutAct->setEnabled(m_scaleFactor > 0.333);
 }

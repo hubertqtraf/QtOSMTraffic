@@ -37,13 +37,21 @@ public:
 	void read(const QString &fname);
 	void setImage(const QImage &newImage);
 
+	void adjustScrollBar(QScrollBar *scrollBar, double factor);
+	void scaleImage(double factor);
+
 signals:
 
 private:
+	void createActions();
+
 	QImage m_image;
 	QLabel *m_imageLabel;
 	QScrollArea *m_scrollArea;
 	double m_scaleFactor = 1;
+
+	QAction *zoomInAct;
+	QAction *zoomOutAct;
 };
 
 #endif // IMAGEVIEWER_H
