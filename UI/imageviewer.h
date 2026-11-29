@@ -23,6 +23,7 @@
 #ifndef IMAGEVIEWER_H
 #define IMAGEVIEWER_H
 
+#include <QAction>
 #include <QDialog>
 #include <QLabel>
 #include <QScrollArea>

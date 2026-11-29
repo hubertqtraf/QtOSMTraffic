@@ -102,7 +102,12 @@ void ImageViewer::adjustScrollBar(QScrollBar *scrollBar, double factor)
 void ImageViewer::scaleImage(double factor)
 {
 	m_scaleFactor *= factor;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 	m_imageLabel->resize(m_scaleFactor * m_imageLabel->pixmap(Qt::ReturnByValue).size());
+#else
+	const QPixmap * map = m_imageLabel->pixmap();
+	m_imageLabel->resize(m_scaleFactor * map->size());
+#endif
 
 	adjustScrollBar(m_scrollArea->horizontalScrollBar(), factor);
 	adjustScrollBar(m_scrollArea->verticalScrollBar(), factor);
