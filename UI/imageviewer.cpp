@@ -61,7 +61,7 @@ void ImageViewer::read(const QString &fname)
 	setImage(newImage);
 
 	m_imageLabel->setPixmap(QPixmap::fromImage(newImage));
-	resize(400,600);
+	resize(1024, 800);
 	m_imageLabel->resize(newImage.width(), newImage.height());
 }
 
