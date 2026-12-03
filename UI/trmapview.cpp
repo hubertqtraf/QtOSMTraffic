@@ -403,6 +403,7 @@ bool TrMapView::notifyClick(const QPoint qpt, int mode, Qt::MouseButton button)
 				pobj->setMask(TR_MASK_SELECTED);
 				m_selected = pobj;
 				m_dockNode->setData(point);
+				update();
 				return(true);
 			}
 		}
