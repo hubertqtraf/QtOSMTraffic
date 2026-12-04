@@ -41,6 +41,7 @@ class TrMapView : public TrCanvas
 	Q_OBJECT
 private:
 	uint64_t m_pos_select;
+	bool m_showSelected;
 
 	static int sm_move;
 

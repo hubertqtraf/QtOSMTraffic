@@ -31,6 +31,7 @@ int TrMapView::sm_move = 20;
 TrMapView::TrMapView(QWidget *parent)
 	: TrCanvas(parent)
 	, m_pos_select(TR_NO_VALUE)
+	, m_showSelected(false)
 	, m_move_pressed(Qt::NoButton)  // TODO: check the default, was '0'
 	, m_selected_point{0,0}
 	, m_selected(nullptr)
@@ -134,7 +135,13 @@ void TrMapView::paint(QPainter *p)
 	if(m_doc.m_is_loaded)
 	{
 		p->setRenderHint(QPainter::Antialiasing, m_antialiasing);
-		m_doc.draw(m_zoom_ref, p, 0);
+		if(m_showSelected && (m_selected != nullptr))
+		{
+			m_selected->draw(m_zoom_ref, p, 0);
+			m_showSelected = false;
+		}
+		else
+			m_doc.draw(m_zoom_ref, p, 0);
 		m_ruler->paint(p);
 	}
 	else
@@ -403,6 +410,8 @@ bool TrMapView::notifyClick(const QPoint qpt, int mode, Qt::MouseButton button)
 				pobj->setMask(TR_MASK_SELECTED);
 				m_selected = pobj;
 				m_dockNode->setData(point);
+				//m_showSelected = true;
+				update();
 				return(true);
 			}
 		}
