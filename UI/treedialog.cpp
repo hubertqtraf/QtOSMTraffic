@@ -385,6 +385,16 @@ QTreeWidgetItem * TreeDialog::getBaseTreeItem(QTreeWidgetItem * base, const QStr
 	return nullptr;
 }
 
+bool TreeDialog::hasTreeItem(const QString &page, int id)
+{
+	if(m_tree_map.contains(page))
+	{
+		if(m_tree_map[page].contains(id))
+			return true;
+	}
+	return false;
+}
+
 void TreeDialog::addTreeNodeData(const QString &page, const QString &nr)
 {
 	TreeElement tree_element;
@@ -1049,6 +1059,10 @@ void TreeDialog::on_buttonBox_clicked(QAbstractButton *button)
 	}
 	if(std == QDialogButtonBox::Apply)
 	{
+		if(!hasTreeItem(ui->map->text(), ui->treeNr->value()))
+		{
+			addTreeNode(ui->map->text(), QString::number(ui->treeNr->value()));
+		}
 		guiToTreelist(ui->map->text(), ui->treeNr->value());
 	}
 }

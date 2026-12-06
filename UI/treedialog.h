@@ -223,6 +223,7 @@ private:
 	uint64_t getFlags(const QString &value);
 	double getCoor(const QString &value);
 	Qt::CheckState getCheckState(const QString & value);
+	bool hasTreeItem(const QString &page, int id);
 	void addTreeNodeData(const QString &page, const QString &nr);
 };
 
