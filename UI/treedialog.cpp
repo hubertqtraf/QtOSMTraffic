@@ -77,6 +77,7 @@ TreeDialog::TreeDialog(QWidget *parent)
 
 	ui->treeWidget->setColumnCount(1);
 	ui->treeWidget->setHeaderLabel("Blatt und Baumnr.");
+	this->setWindowTitle("Trees (unloaded)");
 }
 
 TreeDialog::~TreeDialog()
@@ -1042,6 +1043,8 @@ void TreeDialog::on_buttonBox_clicked(QAbstractButton *button)
 		}
 		QFileInfo info(fileName);
 		m_path = info.dir();
+		ui->treeWidget->setWindowFilePath(fileName);
+		this->setWindowTitle("Trees (" + fileName + ")");
 		read(fileName);
 	}
 	if(std == QDialogButtonBox::Apply)
