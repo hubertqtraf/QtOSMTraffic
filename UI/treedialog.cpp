@@ -425,7 +425,9 @@ TreeElement * TreeDialog::getTreeNodeData(const QString &page, const QString &nr
 	QMap<int, TreeElement> tree = m_tree_map[page];
 	if(index == 0)
 		return nullptr;
-	return &(tree[index]);
+	if(hasTreeItem(page, index))
+		return &(m_tree_map[page][index]);
+	return nullptr;
 }
 
 void TreeDialog::addTreeNode(const QString &page, const QString &nr)
