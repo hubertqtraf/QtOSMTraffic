@@ -36,7 +36,7 @@ TreeElement::TreeElement()
 
 	, act(0)
 	, osm_id(0)
-	, osm_inc()
+	, osm_inc(0)
 	, coor_x(0.0)
 	, coor_y(0.0)
 	, scan("")
@@ -70,6 +70,7 @@ TreeDialog::TreeDialog(QWidget *parent)
 	: QDialog(parent)
 	, ui(new Ui::TreeDialog)
 	, m_ok_clicked(false)
+	, m_mode(0)
 	, m_path(".")
 	, m_view_scan(nullptr)
 {
@@ -692,13 +693,15 @@ void TreeDialog::read(const QString &fname)
 void TreeDialog::setNodeData(const QString &name, const QString &osm_id,
 							 const QString &x, const QString &y, const QString &data)
 {
+	if(name == "")
+		return;
 	QStringList list = name.split(u' ');
+	if(list.size() < 3)
+		return;
 	Qt::CheckState osm = Qt::Checked;
 
 	int poi_data = getID(data);
 	poi_data &= 0x000000000000ffff;
-	TreeElement tree;
-	elementToGui(tree);
 
 	ui->tree_tab->setCurrentIndex(0);
 
@@ -710,20 +713,24 @@ void TreeDialog::setNodeData(const QString &name, const QString &osm_id,
 	{
 		if(list[0] == "ott")
 		{
+			t_id = getID(list.last());
+			if(t_id == 0)
+				return;
 			ui->map->setText(list[1]);
 			osm = Qt::Unchecked;
-			t_id = getID(list.last());
-			TreeElement * elem = getTreeNodeData(list[1], list.last());
+			//TreeElement * elem = getTreeNodeData(list[1], list.last());
 			ui->treeNr->setValue(t_id);
-			addTreeNode(list[1], list.last());
-			if(elem != nullptr)
+			if(!hasTreeItem(list[1], getID(list.last())))
 			{
-				elementToGui(*elem);
+				TreeElement tree;
+				elementToGui(tree);
 			}
+			addTreeNode(list[1], list.last());
 		}
 	}
 	//else
 	//	ui->map->setText(name);
+	//if(hasTreeItem(, ))
 	ui->inOSM->setCheckState(osm);
 	ui->OSM_ID->setText(osm_id);
 	ui->CoorX->setText(x);
@@ -735,6 +742,8 @@ void TreeDialog::setNodeData(const QString &name, const QString &osm_id,
 	m_tree_map[ui->map->text()][t_id].osm_id = getCoor(ui->OSM_ID->text());
 	m_tree_map[ui->map->text()][t_id].coor_x = getCoor(ui->CoorX->text());
 	m_tree_map[ui->map->text()][t_id].coor_y = getCoor(ui->CoorY->text());
+
+	m_mode = 1;
 }
 
 /*void TreeDialog::setCoorData(const QString &x, const QString &y)
@@ -1061,10 +1070,15 @@ void TreeDialog::on_buttonBox_clicked(QAbstractButton *button)
 	}
 	if(std == QDialogButtonBox::Apply)
 	{
-		if(!hasTreeItem(ui->map->text(), ui->treeNr->value()))
+		QString map = ui->map->text();
+		int t_nr = ui->treeNr->value();
+		if(!hasTreeItem(map, t_nr))
 		{
-			addTreeNode(ui->map->text(), QString::number(ui->treeNr->value()));
+			addTreeNode(map, QString::number(t_nr));
+			TreeElement tree;
+			elementToGui(tree);
 		}
+		m_mode = 0;
 		guiToTreelist(ui->map->text(), ui->treeNr->value());
 	}
 }

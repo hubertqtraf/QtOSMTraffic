@@ -198,6 +198,7 @@ private:
 	Ui::TreeDialog *ui;
 
 	bool m_ok_clicked;
+	int m_mode;
 
 	QDir m_path;
 	ImageViewer * m_view_scan;
