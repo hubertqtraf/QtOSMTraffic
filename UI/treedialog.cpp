@@ -25,6 +25,7 @@
 #include <tr_geo_object.h>
 
 #include "treedialog.h"
+#include "qevent.h"
 #include "ui_treedialog.h"
 
 
@@ -384,6 +385,12 @@ QTreeWidgetItem * TreeDialog::getBaseTreeItem(QTreeWidgetItem * base, const QStr
 			return ilist[0];
 	}
 	return nullptr;
+}
+
+void TreeDialog::keyPressEvent(QKeyEvent *event)
+{
+	if(Qt::Key_Return == event->key())
+		TR_INF << "enter:" << event->key();
 }
 
 bool TreeDialog::hasTreeItem(const QString &page, int id)

@@ -182,6 +182,7 @@ public:
 
 	QTreeWidgetItem *getBaseTreeItem(QTreeWidgetItem *base, const QString &node);
 
+	void keyPressEvent(QKeyEvent *event);
 
 private slots:
 	void on_treeSelect_activated(int index);
