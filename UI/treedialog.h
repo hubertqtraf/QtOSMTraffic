@@ -227,6 +227,7 @@ private:
 	Qt::CheckState getCheckState(const QString & value);
 	bool hasTreeItem(const QString &page, int id);
 	void addTreeNodeData(const QString &page, const QString &nr);
+	bool setScanFileName(const QString &page, const QString &nr);
 };
 
 #endif // TREEDIALOG_H

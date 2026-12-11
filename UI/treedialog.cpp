@@ -150,25 +150,6 @@ void TreeDialog::save(const QString &fname)
 		}
 	}
 	out.writeEndElement();
-	//out << "</" << TREE_LIST << ">\n";
-	/*QTreeWidgetItemIterator it(ui->treeWidget);
-	while (*it)
-	{
-		if((*it)->childCount())
-		{
-			map = (*it)->text(0);
-			//out << "--->" << (*it)->text(0) << " - " << (*it)->childCount() << "\n";
-		}
-		else
-		{
-			ui->map->setText(map);
-			ui->treeNr->setValue(getID((*it)->text(0)));
-			out << "<tree map=\"" << map << "\" " << "local_id=\""  << (*it)->text(0) << "\"" << ">\n";
-			saveTree(out, map, 0);
-			out << "<tree/>\n";
-		}
-		++it;
-	}*/
 }
 
 void TreeDialog::elementToGui(const TreeElement & te)
@@ -418,6 +399,27 @@ void TreeDialog::addTreeNodeData(const QString &page, const QString &nr)
 		tree[index] = tree_element;
 		m_tree_map[page] = tree;
 	}
+}
+
+bool TreeDialog::setScanFileName(const QString &page, const QString &nr)
+{
+	QStringList maplist_1 = page.split('/');
+
+	if(maplist_1.size() != 2)
+		return false;
+	QStringList maplist_2 = maplist_1[0].split('.');
+	if(maplist_2.size() != 5)
+		return false;
+
+	QString fname = maplist_2[0] + maplist_2[1] + maplist_2[2] + "_" + maplist_2[3] +
+			"_" + maplist_2[4] + "_" + maplist_1[1] + "-" + nr + ".jpg";
+	QFile file(m_path.absolutePath() + "/" + fname);
+	if(file.exists())
+	{
+		ui->scan_fname->setText(fname);
+		return true;
+	}
+	return false;
 }
 
 TreeElement * TreeDialog::getTreeNodeData(const QString &page, const QString &nr)
@@ -733,6 +735,7 @@ void TreeDialog::setNodeData(const QString &name, const QString &osm_id,
 				elementToGui(tree);
 			}
 			addTreeNode(list[1], list.last());
+			this->setScanFileName(ui->map->text(), list.last());
 		}
 	}
 	//else
