@@ -542,6 +542,13 @@ void MainWindow::on_actionTrees_triggered()
 	}
 	if(m_map_view != nullptr)
 	{
+		TrGeoObject * selected = m_map_view->getSelected();
+		TrGeoPoint * node = dynamic_cast<TrGeoPoint*>(selected);
+		if(node == nullptr)
+		{
+			m_trees_dlg->exec();
+			return;
+		}
 		m_trees_dlg->setNodeData(m_map_view->m_dockNode->getNodeText(),
 								 m_map_view->m_dockNode->getNodeId(),
 								 m_map_view->m_dockNode->getCoorX(),

@@ -81,6 +81,11 @@ TileWidget * TrMapView::getTile()
 	return m_tile;
 }
 
+TrGeoObject *TrMapView::getSelected()
+{
+	return m_selected;
+}
+
 void TrMapView::setSettingsData(QStringList modes, QStringList layers)
 {
 	// TODO: from profile...

@@ -75,6 +75,8 @@ public:
 	TrDocument & getDocument();
 	TileWidget *getTile();
 
+	TrGeoObject * getSelected();
+
 	void initObjects(uint64_t ctrl);
 
 	void setLoadedFlag(bool loaded);

@@ -22,6 +22,7 @@
 
 #include <QFile>
 #include <QFileDialog>
+#include <QMessageBox>
 #include <tr_geo_object.h>
 
 #include "treedialog.h"
@@ -440,6 +441,25 @@ TreeElement * TreeDialog::getTreeNodeData(const QString &page, const QString &nr
 	return nullptr;
 }
 
+
+void TreeDialog::setTreeNode(const QString &page, const QString &nr)
+{
+	ui->treeWidget->clearSelection();
+
+	if(m_tree_map.contains(page))
+	{
+		QTreeWidgetItem * imap = getBaseTreeItem(ui->treeWidget->topLevelItem(0), page);
+		if(imap != nullptr)
+		{
+			QTreeWidgetItem * inr = getTreeItem(imap, nr);
+			if(inr != nullptr)
+			{
+				inr->setSelected(true);
+			}
+		}
+	}
+}
+
 void TreeDialog::addTreeNode(const QString &page, const QString &nr)
 {
 	ui->treeWidget->clearSelection();
@@ -487,9 +507,17 @@ void TreeDialog::addTreeNode(const QString &page, const QString &nr)
 void TreeDialog::read(const QString &fname)
 {
 	QFile file(fname);
+	if(!file.exists())
+	{
+		if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+		{
+			return;
+		}
+	}
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+	{
 		return;
-
+	}
 	QXmlStreamReader xml;
 	xml.setDevice(&file);
 
@@ -702,9 +730,21 @@ void TreeDialog::read(const QString &fname)
 void TreeDialog::setNodeData(const QString &name, const QString &osm_id,
 							 const QString &x, const QString &y, const QString &data)
 {
+	QString msg;
+
 	if(name == "")
-		return;
-	QStringList list = name.split(u' ');
+	{
+		QMessageBox msgBox(this);
+		msg = "ott " + ui->map->text() + " " + ui->treeNr->text();
+		msgBox.setText("use '" + msg + "'"); //">>> " + ui->map->text() + ui->treeNr->text());
+		msgBox.exec();
+	}
+	else
+		msg = name;
+	//if(name == "")
+	//	return;
+
+	QStringList list = msg.split(u' ');
 	if(list.size() < 3)
 		return;
 	Qt::CheckState osm = Qt::Checked;
@@ -725,16 +765,26 @@ void TreeDialog::setNodeData(const QString &name, const QString &osm_id,
 			t_id = getID(list.last());
 			if(t_id == 0)
 				return;
+			if(hasTreeItem(list[1], t_id))
+			{
+				TreeElement * elem = getTreeNodeData(list[1], list.last());
+				if(elem != nullptr)
+				{
+					elementToGui(*elem);
+					setTreeNode(list[1], list.last());
+				}
+			}
+			else
+			{
+				TreeElement tree;
+				elementToGui(tree);
+				addTreeNode(list[1], list.last());
+			}
 			ui->map->setText(list[1]);
 			osm = Qt::Unchecked;
 			//TreeElement * elem = getTreeNodeData(list[1], list.last());
 			ui->treeNr->setValue(t_id);
-			if(!hasTreeItem(list[1], getID(list.last())))
-			{
-				TreeElement tree;
-				elementToGui(tree);
-			}
-			addTreeNode(list[1], list.last());
+
 			this->setScanFileName(ui->map->text(), list.last());
 		}
 	}
@@ -1069,8 +1119,15 @@ void TreeDialog::on_buttonBox_clicked(QAbstractButton *button)
 					m_path.path(), tr("Tree File (*.xml)"));
 		if(fileName.isEmpty())
 		{
-			// Warnig...
-			return;
+			QFileDialog dialog;
+			dialog.setFileMode(QFileDialog::AnyFile);
+			fileName = dialog.getSaveFileName(NULL, "Create New File","","");
+
+			if(fileName.isEmpty())
+			{
+				// Warnig...
+				return;
+			}
 		}
 		QFileInfo info(fileName);
 		m_path = info.dir();

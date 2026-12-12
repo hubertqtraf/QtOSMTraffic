@@ -176,6 +176,8 @@ public:
 	void setNodeData(const QString &name, const QString &osm_id,
 					 const QString &x, const QString &y,  const QString &data);
 
+	void setTreeNode(const QString &page, const QString &nr);
+
 	void addTreeNode(const QString &page, const QString &nr);
 
 	QTreeWidgetItem *getTreeItem(QTreeWidgetItem *base, const QString &node);
