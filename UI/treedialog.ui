@@ -377,7 +377,7 @@
      </widget>
      <widget class="QWidget" name="tab">
       <attribute name="title">
-       <string>Verhaeltnisse</string>
+       <string>Verhältnisse</string>
       </attribute>
       <layout class="QGridLayout" name="gridLayout_5">
        <item row="5" column="2">
@@ -531,14 +531,14 @@
        <item row="18" column="0">
         <widget class="QCheckBox" name="cond_crown_7">
          <property name="text">
-          <string>Mispelbefall (7)</string>
+          <string>Misternbefall (7)</string>
          </property>
         </widget>
        </item>
        <item row="7" column="0">
         <widget class="QCheckBox" name="cond_stem_1">
          <property name="text">
-          <string>Ridenschaden (1)</string>
+          <string>Rindenschaden (1)</string>
          </property>
         </widget>
        </item>
@@ -601,14 +601,14 @@
        <item row="15" column="1">
         <widget class="QCheckBox" name="cond_crown_2">
          <property name="text">
-          <string>tote äste (2)</string>
+          <string>tote Äste (2)</string>
          </property>
         </widget>
        </item>
        <item row="4" column="1">
         <widget class="QCheckBox" name="cond_root_4">
          <property name="text">
-          <string>Halsschadenn (4)</string>
+          <string>Halsschaden (4)</string>
          </property>
         </widget>
        </item>
