@@ -223,6 +223,7 @@ private:
 	uint64_t condFlags();
 	void condFlagsToGui(uint64_t flags);
 
+	bool setBaseFromString(QString &name, QString &tree_id);
 	int64_t getID(const QString &value);
 	uint64_t getFlags(const QString &value);
 	double getCoor(const QString &value);

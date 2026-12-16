@@ -726,72 +726,79 @@ void TreeDialog::read(const QString &fname)
 	}
 }
 
+bool TreeDialog::setBaseFromString(QString &name, QString &tree_id)
+{
+	QStringList list = name.split(u' ');
+	//bool ret = false;
+	if(list.size() >= 3)
+	{
+		if(list[0] == "ott")
+		{
+			name = list[1];
+			tree_id = list[2];
+			ui->inOSM->setCheckState(Qt::Unchecked);
+			return true;
+		}
+	}
+
+	QMessageBox msgBox(this);
+	QString msg = "  Add: 'ott " + ui->map->text() + " " + ui->treeNr->text() + "'?  ";
+	msgBox.setText(msg);
+	msgBox.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+	msgBox.setDefaultButton(QMessageBox::Ok);
+	int ret = msgBox.exec();
+	if(ret == QMessageBox::Cancel)
+	{
+		return false;
+	}
+
+	name = ui->map->text();
+	tree_id = ui->treeNr->text();
+	ui->inOSM->setCheckState(Qt::Checked);
+	return true;
+}
 
 void TreeDialog::setNodeData(const QString &name, const QString &osm_id,
 							 const QString &x, const QString &y, const QString &data)
 {
-	QString msg;
+	QString msg = name;
 
-	if(name == "")
-	{
-		QMessageBox msgBox(this);
-		msg = "ott " + ui->map->text() + " " + ui->treeNr->text();
-		msgBox.setText("use '" + msg + "'"); //">>> " + ui->map->text() + ui->treeNr->text());
-		msgBox.exec();
-	}
-	else
-		msg = name;
-	//if(name == "")
-	//	return;
-
-	QStringList list = msg.split(u' ');
-	if(list.size() < 3)
+	QString tree_id;
+	if(!setBaseFromString(msg, tree_id))
 		return;
-	Qt::CheckState osm = Qt::Checked;
 
 	int poi_data = getID(data);
 	poi_data &= 0x000000000000ffff;
 
 	ui->tree_tab->setCurrentIndex(0);
 
-	int t_id = 0;
-	ui->map->setText("");
-	ui->treeNr->setValue(0);
+	int t_id = getID(tree_id);
+	ui->map->setText(msg);
+	ui->treeNr->setValue(t_id);
 
-	if(list.size() >= 3)
+	if(t_id == 0)
+		return;
+	if(hasTreeItem(msg, t_id))
 	{
-		if(list[0] == "ott")
+		TreeElement * elem = getTreeNodeData(msg, tree_id);
+		if(elem != nullptr)
 		{
-			t_id = getID(list.last());
-			if(t_id == 0)
-				return;
-			if(hasTreeItem(list[1], t_id))
-			{
-				TreeElement * elem = getTreeNodeData(list[1], list.last());
-				if(elem != nullptr)
-				{
-					elementToGui(*elem);
-					setTreeNode(list[1], list.last());
-				}
-			}
-			else
-			{
-				TreeElement tree;
-				elementToGui(tree);
-				addTreeNode(list[1], list.last());
-			}
-			ui->map->setText(list[1]);
-			osm = Qt::Unchecked;
-			//TreeElement * elem = getTreeNodeData(list[1], list.last());
-			ui->treeNr->setValue(t_id);
-
-			this->setScanFileName(ui->map->text(), list.last());
+			elementToGui(*elem);
+			setTreeNode(msg, tree_id);
 		}
 	}
+	else
+	{
+		TreeElement tree;
+		elementToGui(tree);
+		addTreeNode(msg, tree_id);
+	}
+	this->setScanFileName(ui->map->text(), tree_id);
+
 	//else
 	//	ui->map->setText(name);
 	//if(hasTreeItem(, ))
-	ui->inOSM->setCheckState(osm);
+	//ui->inOSM->setCheckState(osm);
 	ui->OSM_ID->setText(osm_id);
 	ui->CoorX->setText(x);
 	ui->CoorY->setText(y);
