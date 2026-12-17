@@ -460,6 +460,33 @@ void TreeDialog::setTreeNode(const QString &page, const QString &nr)
 	}
 }
 
+void TreeDialog::resetTreeItems()
+{
+	ui->treeWidget->clear();
+	for (auto i = m_tree_map.cbegin(), end = m_tree_map.cend(); i != end; ++i)
+	{
+		QMap<int, TreeElement> nr_map = i.value();
+		QStringList list;
+		list.append(i.key());
+		QTreeWidgetItem *jmap = new QTreeWidgetItem(ui->treeWidget, list, Qt::DisplayRole);
+		for (auto j = nr_map.cbegin(), end = nr_map.cend(); j != end; ++j)
+		{
+			QTreeWidgetItem *jnr = addTreeNodeItem(jmap, QString::number(j.key()));
+			jnr->setExpanded(true);
+		}
+		jmap->setExpanded(true);
+	}
+}
+
+
+QTreeWidgetItem * TreeDialog::addTreeNodeItem(QTreeWidgetItem * parent, const QString &item_name)
+{
+	QStringList list;
+	list.append(item_name);
+	QTreeWidgetItem *item = new QTreeWidgetItem(parent, list, Qt::DisplayRole);
+	return item;
+}
+
 void TreeDialog::addTreeNode(const QString &page, const QString &nr)
 {
 	ui->treeWidget->clearSelection();
@@ -473,9 +500,7 @@ void TreeDialog::addTreeNode(const QString &page, const QString &nr)
 			QTreeWidgetItem * inr = getTreeItem(imap, nr);
 			if(inr == nullptr)
 			{
-				QStringList list;
-				list.append(nr);
-				QTreeWidgetItem *jnr = new QTreeWidgetItem(imap, list, Qt::DisplayRole);
+				QTreeWidgetItem *jnr = addTreeNodeItem(imap, nr);
 				jnr->setSelected(true);
 				imap->setExpanded(true);
 
@@ -491,9 +516,7 @@ void TreeDialog::addTreeNode(const QString &page, const QString &nr)
 	QStringList list;
 	list.append(page);
 	QTreeWidgetItem *jmap = new QTreeWidgetItem(ui->treeWidget, list, Qt::DisplayRole);
-	list.clear();
-	list.append(nr);
-	QTreeWidgetItem *inr = new QTreeWidgetItem(jmap, list, Qt::DisplayRole);
+	QTreeWidgetItem *inr = addTreeNodeItem(jmap, nr);
 	inr->setSelected(true);
 	jmap->setExpanded(true);
 
@@ -1155,6 +1178,32 @@ void TreeDialog::on_buttonBox_clicked(QAbstractButton *button)
 		m_mode = 0;
 		guiToTreelist(ui->map->text(), ui->treeNr->value());
 	}
+	if(std == QDialogButtonBox::Discard)
+	{
+		QTreeWidgetItem * item = ui->treeWidget->currentItem();
+		if(item == nullptr)
+			return;
+		if(m_tree_map.contains(ui->map->text()))
+		{
+			//QTreeWidgetItem * imap = getBaseTreeItem(ui->treeWidget->topLevelItem(0), i.key);
+			if(m_tree_map[ui->map->text()].contains(ui->treeNr->value()))
+			{
+				m_tree_map[ui->map->text()].remove(ui->treeNr->value());
+				int count = m_tree_map[ui->map->text()].count();
+				if(!count)
+				{
+					m_tree_map.remove(ui->map->text());
+				}
+			}
+		}
+		resetTreeItems();
+		/*QTreeWidgetItem *parentItem = item->parent();
+		if(parentItem == nullptr)
+			return;
+		QTreeWidgetItem *takenItem = parentItem->takeChild(parentItem->indexOfChild(item));
+		delete takenItem;
+		return;*/
+	}
 }
 
 void TreeDialog::on_buttonBox_accepted()
@@ -1208,6 +1257,5 @@ void TreeDialog::on_show_scan_clicked()
 		m_view_scan->read(path);
 	if(m_view_scan->exec())
 	{
-
 	}
 }
