@@ -1183,6 +1183,18 @@ void TreeDialog::on_buttonBox_clicked(QAbstractButton *button)
 		QTreeWidgetItem * item = ui->treeWidget->currentItem();
 		if(item == nullptr)
 			return;
+
+		QMessageBox msgBox(this);
+		QString msg = "  Remove: 'ott " + ui->map->text() + " " + ui->treeNr->text() + "'?  ";
+		msgBox.setText(msg);
+		msgBox.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+		msgBox.setDefaultButton(QMessageBox::Ok);
+		int ret = msgBox.exec();
+		if(ret == QMessageBox::Cancel)
+		{
+			return;
+		}
+
 		if(m_tree_map.contains(ui->map->text()))
 		{
 			//QTreeWidgetItem * imap = getBaseTreeItem(ui->treeWidget->topLevelItem(0), i.key);
