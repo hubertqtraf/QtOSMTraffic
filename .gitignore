@@ -8,4 +8,6 @@ ui_*.h
 qrc_res.cpp
 Makefile
 QTrafalgar
+TreeQTrafalgar
+compile_commands.json
 *.idx
