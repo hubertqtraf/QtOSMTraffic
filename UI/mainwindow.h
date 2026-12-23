@@ -32,6 +32,7 @@
 #include "nodestype.h"
 #include "about.h"
 #include "parkingdlg.h"
+#include "leveldialog.h"
 
 #include <QMainWindow>
 #include <QScrollArea>
@@ -99,6 +100,8 @@ private slots:
 
 	void on_actionParking_triggered();
 
+	void onActionLevelsTriggered();
+
 public slots:
 	void on_updateNetOptions(uint64_t flags);
 
@@ -118,6 +121,7 @@ private:
 	TrMapView * m_map_view;
 
 	ProfileDialog * m_profile_dlg;
+	LevelDialog * m_level_dlg;
 	FileOptions * m_file_options;
 	TrDispOptionDialog * m_disp_option;
 	TileDialog * m_tiles_dlg;

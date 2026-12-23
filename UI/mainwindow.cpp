@@ -45,6 +45,7 @@ MainWindow::MainWindow(QWidget *parent)
 	: QMainWindow(parent)
 	, ui(new Ui::MainWindow)
 	, m_profile_dlg(nullptr)
+	, m_level_dlg(nullptr)
 	, m_file_options(nullptr)
 	, m_disp_option(nullptr)
 	, m_tiles_dlg(nullptr)
@@ -55,6 +56,7 @@ MainWindow::MainWindow(QWidget *parent)
 	, m_net_dock(nullptr)
 {
 	ui->setupUi(this);
+	connect(ui->actionLevels, &QAction::triggered, this, &MainWindow::onActionLevelsTriggered);
 
 	this->setWindowIcon(QIcon(":/icon/app_icon.png"));
 	m_progress = new QProgressBar();
@@ -564,5 +566,21 @@ void MainWindow::on_actionNodes_triggered()
 	if(m_nodes_type->exec())
 	{
 		TrMapNet::ms_node_mask = m_nodes_type->getMask();
+	}
+}
+
+void MainWindow::onActionLevelsTriggered()
+{
+	QMessageBox msgBox(this);
+	msgBox.setText("TODO...");
+	msgBox.exec();
+	return;
+
+	if(m_level_dlg == nullptr)
+	{
+		m_level_dlg = new LevelDialog(this);
+	}
+	if(m_level_dlg->exec())
+	{
 	}
 }

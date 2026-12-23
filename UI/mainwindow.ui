@@ -15,14 +15,6 @@
   </property>
   <widget class="QWidget" name="centralwidget"/>
   <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>800</width>
-     <height>30</height>
-    </rect>
-   </property>
    <widget class="QMenu" name="menuFile">
     <property name="title">
      <string>&amp;File</string>
@@ -45,6 +37,7 @@
      <string>&amp;Settings</string>
     </property>
     <addaction name="actionConfigure"/>
+    <addaction name="actionLevels"/>
     <addaction name="actionDirectories"/>
     <addaction name="actionParking"/>
     <addaction name="actionFonts"/>
@@ -275,6 +268,15 @@
   <action name="actionTiles">
    <property name="text">
     <string>Tiles</string>
+   </property>
+  </action>
+  <action name="actionLevels">
+   <property name="icon">
+    <iconset resource="../res.qrc">
+     <normaloff>:/icon/configure.svg</normaloff>:/icon/configure.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Levels</string>
    </property>
   </action>
  </widget>

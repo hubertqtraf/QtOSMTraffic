@@ -28,6 +28,7 @@ INCLUDEPATH += ./trafalgar
 SOURCES += \
     UI/about.cpp \
     UI/fileoptions.cpp \
+    UI/leveldialog.cpp \
     UI/nodestype.cpp \
     UI/parkingdlg.cpp \
     UI/ruler.cpp \
@@ -82,6 +83,7 @@ SOURCES += \
 HEADERS += \
     UI/about.h \
     UI/fileoptions.h \
+    UI/leveldialog.h \
     UI/nodestype.h \
     UI/parkingdlg.h \
     UI/ruler.h \
@@ -142,6 +144,7 @@ HEADERS += \
 FORMS += \
     UI/about.ui \
     UI/fileoptions.ui \
+    UI/leveldialog.ui \
     UI/mainwindow.ui \
     UI/nodestype.ui \
     UI/parkingdlg.ui \
