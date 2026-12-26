@@ -999,6 +999,11 @@ void TrImportOsmStream::closeOsm(World_t & world)
 
 void TrImportOsmStream::setNodeIds(World_t & world)
 {
+	if(world.nodes == nullptr)
+	{
+		TR_WRN << "nodes == nullptr";
+		return;
+	}
 	int index = 0;
 	for (auto i = m_nodelist.cbegin(), end = m_nodelist.cend(); i != end; ++i)
 	{
