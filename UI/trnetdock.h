@@ -38,6 +38,7 @@ public:
 	~TrNetDock();
 
 	uint64_t getNetFlags();
+	void setNetFlags(uint64_t);
 
 private slots:
 	void on_double_2_clicked(bool checked);

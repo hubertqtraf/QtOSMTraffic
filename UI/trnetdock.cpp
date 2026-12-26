@@ -85,3 +85,32 @@ uint64_t TrNetDock::getNetFlags()
 {
 	return m_flags;
 }
+
+void TrNetDock::setNetFlags(uint64_t flags)
+{
+	m_flags = flags;
+	if(m_flags & TR_MASK_MORE_LINES)
+		ui->double_2->setCheckState(Qt::Checked);
+	else
+		ui->double_2->setCheckState(Qt::Unchecked);
+	if(m_flags & TR_MASK_SET_RAMPS)
+		ui->crossings->setCheckState(Qt::Checked);
+	else
+		ui->crossings->setCheckState(Qt::Unchecked);
+	if(m_flags & TR_MASK_SHOW_POINTS)
+		ui->nodes->setCheckState(Qt::Checked);
+	else
+		ui->nodes->setCheckState(Qt::Unchecked);
+	if(m_flags & TR_MASK_POINTS_NUM)
+		ui->text->setCheckState(Qt::Checked);
+	else
+		ui->text->setCheckState(Qt::Unchecked);
+	if(m_flags & TR_MASK_SHOW_PARKING)
+		ui->parking->setCheckState(Qt::Checked);
+	else
+		ui->parking->setCheckState(Qt::Unchecked);
+	if(m_flags & TR_MASK_SHOW_ROADNAME)
+		ui->rd_name->setCheckState(Qt::Checked);
+	else
+		ui->rd_name->setCheckState(Qt::Unchecked);
+}
